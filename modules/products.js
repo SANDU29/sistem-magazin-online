@@ -1,4 +1,4 @@
-// Lista de produse
+
 const productList = [
   { id: 1, name: "Laptop Lenovo", price: 450 },
   { id: 2, name: "Telefon Samsung", price: 250 },
@@ -12,12 +12,10 @@ const productList = [
   { id: 10, name: "HDD 1TB", price: 50 }
 ];
 
-// Returnează toate produsele
 function getAll() {
   return productList;
 }
 
-// Returnează produs după id
 function getById(id) {
   return productList.find(p => p.id === id);
 }
