@@ -54,6 +54,11 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify(results));
   }
 
+  else if (req.method === "GET" && path.startsWith("/search/name/")) {
+    const term = decodeURIComponent(path.split("/")[3] || "");
+    const results = products.uppercaseNamePipe(products.searchByName(term));
+    res.end(JSON.stringify(results));
+  }
   else if (path.startsWith("/admin/")) {
     if (!checkAdminRole(req)) {
       res.statusCode = 403;
